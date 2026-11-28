@@ -1,0 +1,945 @@
+/* =========================================================
+   PICTORA — Retro 4-Cut Photobooth
+   Pendekatan: DESKTOP-FIRST
+   (gaya dasar untuk desktop, lalu disesuaikan untuk layar
+   yang lebih kecil di bagian 8 "Responsif")
+
+   Struktur file:
+   1. Design tokens (warna, font, ukuran)
+   2. Dasar halaman & lebar konten
+   3. Komponen umum (tombol, lencana, label)
+   4. Header & navigasi
+   5. Beranda
+   6. Footer
+   7. Studio & Editor (Tahap 2–3)
+   8. Responsif: laptop, tablet, smartphone
+   ========================================================= */
+
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+/* Warna diambil dari Design System di Google Stitch */
+:root {
+  --primary: #A6000F;              /* merah marun */
+  --primary-container: #C91B29;
+  --secondary: #993F4E;            /* mauve */
+  --secondary-container: #FF9AAC;  /* dusty pink */
+  --tertiary: #704539;             /* cokelat */
+  --tertiary-container: #8A5E50;
+  --surface: #FFFBED;              /* krem */
+  --surface-container: #F5EFDF;
+  --outline: #916F6D;
+  --error: #CC0000;
+  --error-container: #FFD8D4;
+  --dark-espresso: #3E231A;        /* garis & teks gelap */
+  --film-dark: #1F1713;
+  --inverse-primary: #FFACA9;
+
+  /* Warna aksen tambahan yang tampak di layar desain */
+  --pink-muda: #FFD5DA;
+  --butter: #F8ECB5;
+  --mint: #CDE8D8;
+  --putih-kertas: #FFFFFF;
+  --teks-lembut: #5E463E;
+
+  /* Font */
+  --font-judul: 'Cormorant', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-teks: 'Varela Round', 'Nunito', 'Segoe UI', Arial, sans-serif;
+  --font-label: 'Red Hat Mono', 'Courier New', monospace;
+
+  /* Garis tebal & bayangan "kertas tempel" */
+  --garis: 2px solid var(--dark-espresso);
+  --bayangan: 4px 4px 0 var(--dark-espresso);
+  --bayangan-kecil: 2px 2px 0 var(--dark-espresso);
+  --sudut: 3px;
+
+  /* Lebar konten & jarak tepi (diubah di breakpoint) */
+  --lebar-maks: 1280px;
+  --tepi: 48px;
+  /* Padding kiri-kanan agar isi selalu berada di kolom tengah selebar --lebar-maks */
+  --padding-samping: max(var(--tepi), calc((100% - var(--lebar-maks)) / 2));
+}
+
+
+/* ---------- 2. DASAR HALAMAN ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-teks);
+  color: var(--dark-espresso);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  /* Latar krem dengan titik-titik halus, selebar layar */
+  background-color: var(--surface);
+  background-image: radial-gradient(#EBCFC4 1px, transparent 1.3px);
+  background-size: 16px 16px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Tempat menyimpan ilustrasi SVG (tidak terlihat) */
+.svg-tersembunyi {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.aplikasi {
+  min-height: 100vh;
+}
+
+/* Hanya satu halaman yang terlihat dalam satu waktu */
+.halaman {
+  display: none;
+}
+
+.halaman.aktif {
+  display: block;
+}
+
+/* Area isi: memakai lebar layar, dengan kolom tengah maksimal 1280px */
+.isi {
+  padding: 56px var(--padding-samping) 96px;
+}
+
+
+/* ---------- 3. KOMPONEN UMUM ---------- */
+
+/* Tombol */
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 28px;
+  border: var(--garis);
+  border-radius: var(--sudut);
+  box-shadow: var(--bayangan);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s, background-color 0.15s;
+}
+
+.tombol svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* Efek ditekan: tombol turun, bayangan hilang */
+.tombol:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--dark-espresso);
+}
+
+.tombol:focus-visible,
+.nav-pil:focus-visible,
+.tautan-kembali:focus-visible,
+.logo:focus-visible {
+  outline: 2px dashed var(--primary);
+  outline-offset: 3px;
+}
+
+.tombol-utama {
+  background: var(--primary);
+  color: var(--surface);
+}
+
+.tombol-utama:hover {
+  background: var(--primary-container);
+}
+
+.tombol-kedua {
+  background: var(--pink-muda);
+  color: var(--dark-espresso);
+}
+
+.tombol-lebar {
+  width: 100%;
+  min-height: 60px;
+}
+
+/* Lencana berbentuk pil */
+.lencana {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--dark-espresso);
+  border-radius: 999px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lencana svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
+.lencana-butter {
+  background: var(--butter);
+}
+
+/* Label kecil monospace berwarna */
+.label-kecil {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary-container);
+}
+
+
+/* ---------- 4. HEADER & NAVIGASI ---------- */
+.kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px var(--padding-samping);
+  background: var(--surface);
+  border-bottom: var(--garis);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-ikon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+.logo-ikon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 1.8;
+}
+
+.logo-teks {
+  font-family: var(--font-judul);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--dark-espresso);
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-pil {
+  padding: 8px 16px;
+  border: 1.5px solid var(--dark-espresso);
+  border-radius: 2px;
+  background: var(--surface);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+
+.nav-pil:hover {
+  background: var(--pink-muda);
+}
+
+.nav-pil.aktif {
+  background: var(--dark-espresso);
+  color: var(--surface);
+}
+
+
+/* ---------- 5. BERANDA ---------- */
+
+/*
+  Desktop: hero dua kolom (teks kiri, ilustrasi strip kanan).
+  Bagian "Cara Penggunaan" dan "Galeri" memakai lebar penuh.
+*/
+#beranda .isi {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  column-gap: clamp(40px, 4vw, 80px);
+  align-items: center;
+  padding-top: 48px;
+}
+
+#beranda .bagian {
+  grid-column: 1 / -1;   /* membentang di kedua kolom */
+}
+
+/* Hero (kolom kiri) */
+.hero {
+  max-width: 680px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.meta-nomor {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.judul-hero {
+  font-family: var(--font-judul);
+  font-weight: 700;
+  font-size: clamp(44px, 3.4vw, 66px);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--dark-espresso);
+  margin-bottom: 28px;
+}
+
+.judul-hero em {
+  display: block;
+  font-style: italic;
+  color: var(--primary);
+}
+
+.teks-hero {
+  font-size: clamp(16px, 1.15vw, 19px);
+  line-height: 1.7;
+  color: var(--teks-lembut);
+  max-width: 54ch;
+  margin-bottom: 32px;
+}
+
+/* Ilustrasi strip (kolom kanan) */
+/*
+  Lebar strip mengikuti TINGGI layar (vh), supaya strip vertikal
+  muat dalam satu layar desktop. Kartu pink di belakangnya
+  selalu sekitar 1,6× lebar strip (seperti komposisi desain).
+*/
+.hero-ilustrasi {
+  --lebar-strip: clamp(210px, 26vh, 300px);
+  position: relative;
+  justify-self: center;
+  width: calc(var(--lebar-strip) / 0.62);
+  max-width: 100%;
+  padding: 8px 0 18px;
+}
+
+.kartu-pink {
+  position: absolute;
+  inset: 16px 0 6px 0;
+  background: var(--pink-muda);
+  border: var(--garis);
+  box-shadow: var(--bayangan);
+  transform: rotate(-2deg);
+}
+
+/* Photo strip (dipakai juga nanti di Editor) */
+.strip {
+  position: relative;
+  background: var(--putih-kertas);
+  border: var(--garis);
+  box-shadow: var(--bayangan);
+  padding: 12px 10px 8px;
+}
+
+.strip-hero {
+  width: 62%;
+  margin: 0 auto;
+  transform: rotate(-1.5deg);
+}
+
+.selotip {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 46%;
+  height: 20px;
+  transform: translateX(-35%) rotate(2deg);
+  background: rgba(255, 170, 185, 0.75);
+}
+
+.strip-kepala,
+.strip-kaki {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.strip-kepala {
+  padding: 0 2px 8px;
+}
+
+.strip-tanggal {
+  color: var(--primary-container);
+}
+
+.strip-isi {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.strip-slot {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-container);
+}
+
+.strip-kaki {
+  padding: 10px 2px 2px;
+  color: var(--teks-lembut);
+}
+
+.ikon-hati {
+  width: 15px;
+  height: 15px;
+  fill: var(--primary-container);
+}
+
+/* Foto placeholder mengisi slot */
+.foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Grid 2x2 kecil di dalam satu slot */
+.grid-mini {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+  padding: 4px 14%;
+}
+
+.grid-mini .foto {
+  min-height: 0;
+}
+
+/* Stiker "GRATIS!" */
+.stiker-gratis {
+  position: absolute;
+  right: -4px;
+  bottom: 15%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--mint);
+  border: 1.5px solid var(--dark-espresso);
+  border-radius: 999px;
+  box-shadow: var(--bayangan-kecil);
+  transform: rotate(-12deg);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stiker-gratis svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--dark-espresso);
+}
+
+/* Filter foto (nama sama dengan pilihan filter di Editor) */
+.filter-mono   { filter: grayscale(1) contrast(1.35); }
+.filter-dusty  { filter: sepia(0.25) saturate(0.85) hue-rotate(-12deg) brightness(1.05); }
+.filter-butter { filter: sepia(0.45) saturate(1.3) brightness(1.06); }
+.filter-cherry { filter: sepia(0.3) saturate(1.5) contrast(1.1) hue-rotate(-10deg); }
+
+/* Judul setiap bagian */
+.bagian {
+  margin-top: 96px;
+}
+
+.bagian-kepala {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: var(--garis);
+  margin-bottom: 32px;
+}
+
+.judul-bagian {
+  font-family: var(--font-judul);
+  font-weight: 700;
+  font-size: clamp(34px, 3vw, 52px);
+  line-height: 1.05;
+}
+
+/* Kartu langkah: 3 kolom di desktop, kartu tengah turun (zig-zag) */
+.daftar-langkah {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+  padding-bottom: 32px;   /* ruang untuk kartu tengah yang turun */
+}
+
+.kartu-langkah {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px 24px 26px;
+  background: var(--putih-kertas);
+  border: var(--garis);
+  border-radius: var(--sudut);
+  box-shadow: var(--bayangan);
+}
+
+.kartu-langkah h3 {
+  font-family: var(--font-teks);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--dark-espresso);
+  margin-bottom: 6px;
+  -webkit-text-stroke: 0.3px currentColor; /* sedikit lebih tebal, seperti desain */
+}
+
+.kartu-langkah p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--teks-lembut);
+}
+
+.kartu-butter {
+  background: var(--butter);
+}
+
+.kartu-krem {
+  background: #FAF3E4;
+}
+
+/* Kartu kedua digeser (zig-zag): turun di desktop, ke kanan di smartphone */
+.geser {
+  margin-top: 32px;
+}
+
+.nomor-langkah {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-top: 2px;
+  background: var(--putih-kertas);
+  border: 1.5px solid var(--dark-espresso);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.nomor-pink { background: var(--pink-muda); }
+.nomor-mint { background: var(--mint); }
+
+/* Galeri strip: 4 kolom di desktop */
+.galeri {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.kartu-galeri {
+  background: var(--putih-kertas);
+  border: var(--garis);
+  border-radius: var(--sudut);
+  box-shadow: var(--bayangan);
+  padding: 14px 14px 16px;
+  transition: transform 0.2s;
+}
+
+.miring-kiri  { transform: rotate(-1deg); }
+.miring-kanan { transform: rotate(1deg); }
+
+.kartu-galeri:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.galeri-kepala {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.galeri-kepala h3 {
+  font-family: var(--font-teks);
+  font-weight: 400;
+  font-size: 18px;
+  -webkit-text-stroke: 0.25px currentColor;
+}
+
+.galeri-kepala .label-kecil {
+  font-size: 11px;
+  color: #E0607A;
+}
+
+.galeri-foto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid #E3D6C6;
+  margin-bottom: 12px;
+}
+
+.kartu-galeri p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--teks-lembut);
+}
+
+/* Latar di belakang mini strip pada galeri */
+.latar-tirai { background: #D8BF9A; }
+.latar-putih { background: #F7F5F2; }
+.latar-gelap { background: #3A2A22; }
+
+.mini-strip {
+  position: absolute;
+  inset: 10% 22%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 4px;
+  padding: 5px;
+  background: var(--putih-kertas);
+  box-shadow: 1px 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+.mini-strip .foto {
+  min-height: 0;
+}
+
+.mini-pink  { background: #F2C4C8; transform: rotate(-3deg); }
+.mini-putih { background: #FFFFFF; inset: 8% 14%; }
+.mini-merah { background: #C9423F; inset: 8% 10%; }
+
+.stempel-tanggal {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 11px;
+  color: #FF8A3D;
+  text-shadow: 0 0 3px rgba(255, 120, 40, 0.8);
+}
+
+
+/* ---------- 6. FOOTER ---------- */
+.kaki {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  background: var(--dark-espresso);
+  color: var(--surface);
+  padding: 36px var(--padding-samping);
+}
+
+.kaki-atas {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.kaki-logo {
+  font-family: var(--font-judul);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--inverse-primary);
+}
+
+.kaki-teknologi {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--surface-container);
+  opacity: 0.85;
+}
+
+.kaki p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--surface-container);
+  opacity: 0.9;
+  text-align: right;
+}
+
+
+/* ---------- 7. STUDIO & EDITOR (dilanjutkan di Tahap 2–3) ---------- */
+/* Header: tombol kembali | judul di tengah | tombol kanan */
+.kepala-tengah {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.kepala-tengah .nav-pil {
+  justify-self: end;
+}
+
+.tautan-kembali {
+  justify-self: start;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tautan-kembali:hover {
+  color: var(--primary);
+}
+
+.judul-halaman {
+  font-family: var(--font-judul);
+  font-weight: 700;
+  font-size: clamp(30px, 2.4vw, 40px);
+  line-height: 1;
+}
+
+.nav-pil-merah {
+  background: var(--pink-muda);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.teks-sementara {
+  padding: 80px 0;
+  text-align: center;
+  font-size: 17px;
+  color: var(--teks-lembut);
+}
+
+
+/* ---------- 8. RESPONSIF ---------- */
+
+/* LAPTOP (≤ 1279px), misalnya 1366×768 tetap memakai gaya desktop,
+   ukuran ini untuk layar laptop yang lebih kecil */
+@media (max-width: 1279px) {
+  :root { --tepi: 40px; }
+
+  .isi { padding-top: 48px; }
+  .galeri { gap: 24px; }
+  .daftar-langkah { gap: 22px; }
+  .kartu-langkah { padding: 20px 20px 22px; gap: 14px; }
+}
+
+/* TABLET (≤ 1023px), misalnya 768×1024 */
+@media (max-width: 1023px) {
+  :root {
+    --tepi: 32px;
+    --bayangan: 3px 3px 0 var(--dark-espresso);
+  }
+
+  .logo-teks { font-size: 30px; }
+  .logo-ikon { width: 34px; height: 34px; }
+
+  /* Hero menjadi satu kolom: teks di atas, ilustrasi di bawah */
+  #beranda .isi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero { max-width: 680px; }
+  .judul-hero { font-size: clamp(40px, 6.5vw, 56px); }
+
+  .hero-ilustrasi {
+    --lebar-strip: clamp(220px, 32vw, 260px);
+    margin-top: 56px;
+  }
+
+  .bagian { margin-top: 72px; }
+
+  /* Kartu langkah tetap 3 kolom, nomor berada di atas judul */
+  .kartu-langkah {
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .kartu-langkah h3 { font-size: 16px; }
+  .kartu-langkah p  { font-size: 14px; }
+  .nomor-langkah { width: 36px; height: 36px; font-size: 12px; }
+
+  /* Galeri 2 kolom agar kartu tidak terlalu kecil */
+  .galeri {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .kaki {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .kaki p { text-align: left; }
+}
+
+/* SMARTPHONE (≤ 640px), misalnya 390×844 — sesuai layar mobile di desain Stitch */
+@media (max-width: 640px) {
+  :root {
+    --tepi: 16px;
+    --bayangan: 3px 3px 0 var(--dark-espresso);
+  }
+
+  .isi,
+  #beranda .isi { padding-top: 16px; padding-bottom: 40px; }
+
+  /* Header */
+  .kepala { padding-top: 10px; padding-bottom: 10px; gap: 10px; }
+  .logo { gap: 7px; }
+  .logo-ikon { width: 26px; height: 26px; border-radius: 2px; }
+  .logo-ikon svg { width: 17px; height: 17px; }
+  .logo-teks { font-size: 24px; }
+  .nav { gap: 5px; }
+  .nav-pil { padding: 4px 8px; font-size: 9px; }
+
+  /* Komponen */
+  .tombol { font-size: 13px; padding: 12px 18px; gap: 8px; }
+  .tombol svg { width: 18px; height: 18px; }
+  .tombol-lebar { min-height: 50px; }
+  .lencana { font-size: 10px; padding: 4px 10px; gap: 6px; }
+  .lencana svg { width: 11px; height: 11px; }
+  .label-kecil { font-size: 9px; }
+
+  /* Hero */
+  .meta { margin-bottom: 14px; }
+  .meta-nomor { font-size: 9px; }
+  .judul-hero { font-size: 31px; line-height: 1.08; margin-bottom: 22px; }
+  .teks-hero { font-size: 13.5px; line-height: 1.65; margin-bottom: 20px; }
+
+  .hero-ilustrasi {
+    width: auto;
+    max-width: none;
+    justify-self: stretch;
+    margin: 34px 4px 24px;
+    padding: 6px 0 14px;
+  }
+  .kartu-pink { inset: 12px 6px 4px 6px; }
+  .strip { padding: 8px 7px 6px; }
+  .selotip { top: -9px; height: 16px; }
+  .strip-kepala, .strip-kaki { font-size: 8px; }
+  .strip-kepala { padding-bottom: 6px; }
+  .strip-kaki { padding-top: 8px; }
+  .strip-isi { gap: 4px; }
+  .grid-mini { gap: 2px; padding: 3px 14%; }
+  .ikon-hati { width: 12px; height: 12px; }
+  .stiker-gratis { font-size: 10px; padding: 5px 10px; gap: 4px; right: -2px; bottom: 62px; }
+  .stiker-gratis svg { width: 10px; height: 10px; }
+
+  /* Bagian */
+  .bagian { margin-top: 34px; }
+  .bagian-kepala { padding-bottom: 4px; margin-bottom: 14px; }
+  .judul-bagian { font-size: 25px; }
+
+  /* Kartu langkah: satu kolom, kartu tengah bergeser ke kanan */
+  .daftar-langkah {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-bottom: 0;
+  }
+  .kartu-langkah {
+    flex-direction: row;
+    gap: 12px;
+    padding: 12px 14px 14px;
+  }
+  .kartu-langkah h3 { font-size: 13px; margin-bottom: 3px; }
+  .kartu-langkah p  { font-size: 11.5px; line-height: 1.55; }
+  .geser { margin-top: 0; margin-left: 22px; }
+  .nomor-langkah { width: 28px; height: 28px; margin-top: 4px; font-size: 10px; }
+
+  /* Galeri */
+  .galeri { gap: 14px 12px; }
+  .kartu-galeri { padding: 8px 8px 10px; }
+  .galeri-kepala { margin-bottom: 6px; }
+  .galeri-kepala h3 { font-size: 13px; }
+  .galeri-kepala .label-kecil { font-size: 8px; }
+  .galeri-foto { margin-bottom: 7px; }
+  .kartu-galeri p { font-size: 10.5px; line-height: 1.45; }
+  .mini-strip { gap: 3px; padding: 4px; }
+  .stempel-tanggal { font-size: 8px; right: 6px; bottom: 4px; }
+
+  /* Footer */
+  .kaki { padding: 18px 16px 22px; gap: 6px; }
+  .kaki-atas { gap: 14px; }
+  .kaki-logo { font-size: 24px; }
+  .kaki-teknologi { font-size: 9px; }
+  .kaki p { font-size: 11.5px; }
+
+  /* Studio & Editor */
+  .tautan-kembali { font-size: 9px; }
+  .judul-halaman { font-size: 22px; }
+  .teks-sementara { padding: 40px 0; font-size: 14px; }
+}
+
+/* Layar sangat kecil (≤ 360px) */
+@media (max-width: 360px) {
+  .logo-teks { font-size: 21px; }
+  .nav-pil { padding: 4px 6px; font-size: 8px; }
+  .judul-hero { font-size: 27px; }
+  .galeri { gap: 12px 10px; }
+}
+
+/* Kurangi animasi untuk pengguna yang memintanya */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tombol, .kartu-galeri, .nav-pil { transition: none; }
+}
