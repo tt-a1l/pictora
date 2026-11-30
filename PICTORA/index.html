@@ -1,18 +1,23 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PICTORA — Retro 4-Cut Photobooth</title>
-  <meta name="description" content="Mesin photobooth Korea langsung di browsermu. Ambil foto, hias, dan unduh photo strip.">
+  <meta name="description"
+    content="Mesin photobooth Korea langsung di browsermu. Ambil foto, hias, dan unduh photo strip.">
 
   <!-- Font dari Google Fonts: Cormorant (judul), Varela Round (teks), Red Hat Mono (label) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,600;0,700;1,600;1,700&family=Red+Hat+Mono:wght@500;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,600;0,700;1,600;1,700&family=Red+Hat+Mono:wght@500;600;700&family=Varela+Round&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="style/style.css">
 </head>
+
 <body>
 
   <!--
@@ -23,85 +28,106 @@
   <svg class="svg-tersembunyi" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <pattern id="pola-tirai" width="12" height="90" patternUnits="userSpaceOnUse">
-        <rect width="12" height="90" fill="#d8bf9a"/>
-        <rect x="0" width="5" height="90" fill="#e6d2b1"/>
+        <rect width="12" height="90" fill="#d8bf9a" />
+        <rect x="0" width="5" height="90" fill="#e6d2b1" />
       </pattern>
       <pattern id="pola-bunga" width="16" height="16" patternUnits="userSpaceOnUse">
-        <rect width="16" height="16" fill="#eab8bb"/>
-        <circle cx="4" cy="4" r="1.6" fill="#f7dcdc"/>
-        <circle cx="12" cy="12" r="1.6" fill="#f7dcdc"/>
+        <rect width="16" height="16" fill="#eab8bb" />
+        <circle cx="4" cy="4" r="1.6" fill="#f7dcdc" />
+        <circle cx="12" cy="12" r="1.6" fill="#f7dcdc" />
       </pattern>
 
       <!-- Orang dengan rambut pendek. Warna baju mengikuti atribut "color". -->
       <g id="orang-pendek">
-        <path d="M-21 64 Q-21 30 0 30 Q21 30 21 64 Z" fill="currentColor"/>
-        <ellipse cx="0" cy="-1" rx="15" ry="17" fill="#2a1913"/>
-        <ellipse cx="0" cy="3" rx="11" ry="13" fill="#eec5a3"/>
-        <path d="M-12 -2 Q-8 -16 0 -14 Q9 -16 12 -2 Q6 -9 0 -8 Q-6 -9 -12 -2 Z" fill="#2a1913"/>
-        <circle cx="-6" cy="7" r="2" fill="#f29a9a" opacity=".6"/>
-        <circle cx="6" cy="7" r="2" fill="#f29a9a" opacity=".6"/>
+        <path d="M-21 64 Q-21 30 0 30 Q21 30 21 64 Z" fill="currentColor" />
+        <ellipse cx="0" cy="-1" rx="15" ry="17" fill="#2a1913" />
+        <ellipse cx="0" cy="3" rx="11" ry="13" fill="#eec5a3" />
+        <path d="M-12 -2 Q-8 -16 0 -14 Q9 -16 12 -2 Q6 -9 0 -8 Q-6 -9 -12 -2 Z" fill="#2a1913" />
+        <circle cx="-6" cy="7" r="2" fill="#f29a9a" opacity=".6" />
+        <circle cx="6" cy="7" r="2" fill="#f29a9a" opacity=".6" />
       </g>
 
       <!-- Orang dengan rambut panjang -->
       <g id="orang-panjang">
-        <path d="M-17 -2 Q-18 -20 0 -20 Q18 -20 17 -2 L19 28 L-19 28 Z" fill="#3b2219"/>
-        <path d="M-21 64 Q-21 30 0 30 Q21 30 21 64 Z" fill="currentColor"/>
-        <ellipse cx="0" cy="3" rx="11" ry="13" fill="#f1cdb0"/>
-        <path d="M-12 0 Q-10 -15 0 -13 Q10 -15 12 0 Q8 -7 2 -7 Q-6 -8 -12 0 Z" fill="#3b2219"/>
-        <circle cx="-6" cy="7" r="2" fill="#f29a9a" opacity=".6"/>
-        <circle cx="6" cy="7" r="2" fill="#f29a9a" opacity=".6"/>
+        <path d="M-17 -2 Q-18 -20 0 -20 Q18 -20 17 -2 L19 28 L-19 28 Z" fill="#3b2219" />
+        <path d="M-21 64 Q-21 30 0 30 Q21 30 21 64 Z" fill="currentColor" />
+        <ellipse cx="0" cy="3" rx="11" ry="13" fill="#f1cdb0" />
+        <path d="M-12 0 Q-10 -15 0 -13 Q10 -15 12 0 Q8 -7 2 -7 Q-6 -8 -12 0 Z" fill="#3b2219" />
+        <circle cx="-6" cy="7" r="2" fill="#f29a9a" opacity=".6" />
+        <circle cx="6" cy="7" r="2" fill="#f29a9a" opacity=".6" />
       </g>
 
       <!-- Wajah tersenyum (mata terpejam) -->
       <g id="wajah-senyum" fill="none" stroke="#2a1913" stroke-width="1.1" stroke-linecap="round">
-        <path d="M-6 2 q2 -2 4 0 M2 2 q2 -2 4 0"/>
-        <path d="M-3 8 q3 3 6 0" stroke="#b23a3a" stroke-width="1.3"/>
+        <path d="M-6 2 q2 -2 4 0 M2 2 q2 -2 4 0" />
+        <path d="M-3 8 q3 3 6 0" stroke="#b23a3a" stroke-width="1.3" />
       </g>
 
       <!-- Wajah tertawa (mulut terbuka) -->
       <g id="wajah-tawa">
-        <path d="M-6 2 q2 -2 4 0 M2 2 q2 -2 4 0" fill="none" stroke="#2a1913" stroke-width="1.1" stroke-linecap="round"/>
-        <path d="M-4 7 q4 6 8 0 Z" fill="#9c2b2b"/>
+        <path d="M-6 2 q2 -2 4 0 M2 2 q2 -2 4 0" fill="none" stroke="#2a1913" stroke-width="1.1"
+          stroke-linecap="round" />
+        <path d="M-4 7 q4 6 8 0 Z" fill="#9c2b2b" />
       </g>
 
       <!-- Kacamata hitam -->
       <g id="kacamata" fill="#1a1210">
-        <rect x="-9" y="-1" width="7.5" height="5" rx="2"/>
-        <rect x="1.5" y="-1" width="7.5" height="5" rx="2"/>
-        <rect x="-2" y="0.5" width="4" height="1"/>
+        <rect x="-9" y="-1" width="7.5" height="5" rx="2" />
+        <rect x="1.5" y="-1" width="7.5" height="5" rx="2" />
+        <rect x="-2" y="0.5" width="4" height="1" />
       </g>
 
       <!-- Tangan pose "peace" -->
       <g id="tangan-peace" fill="#eec5a3">
-        <rect x="-4" y="-12" width="3" height="11" rx="1.5" transform="rotate(-12)"/>
-        <rect x="1" y="-12" width="3" height="11" rx="1.5" transform="rotate(12)"/>
-        <ellipse cx="0" cy="2" rx="5" ry="5"/>
+        <rect x="-4" y="-12" width="3" height="11" rx="1.5" transform="rotate(-12)" />
+        <rect x="1" y="-12" width="3" height="11" rx="1.5" transform="rotate(12)" />
+        <ellipse cx="0" cy="2" rx="5" ry="5" />
       </g>
 
       <!-- FOTO 1: tirai krem, dua sahabat, pose peace -->
       <g id="foto-tirai">
-        <rect width="120" height="90" fill="url(#pola-tirai)"/>
-        <rect y="76" width="120" height="14" fill="#c4a37c"/>
-        <g transform="translate(43 44)" color="#f3ede2"><use href="#orang-pendek"/><use href="#wajah-senyum"/></g>
-        <g transform="translate(79 42)" color="#b84a4a"><use href="#orang-panjang"/><use href="#wajah-tawa"/></g>
-        <use href="#tangan-peace" transform="translate(25 44)"/>
-        <use href="#tangan-peace" transform="translate(99 46) rotate(10)"/>
+        <rect width="120" height="90" fill="url(#pola-tirai)" />
+        <rect y="76" width="120" height="14" fill="#c4a37c" />
+        <g transform="translate(43 44)" color="#f3ede2">
+          <use href="#orang-pendek" />
+          <use href="#wajah-senyum" />
+        </g>
+        <g transform="translate(79 42)" color="#b84a4a">
+          <use href="#orang-panjang" />
+          <use href="#wajah-tawa" />
+        </g>
+        <use href="#tangan-peace" transform="translate(25 44)" />
+        <use href="#tangan-peace" transform="translate(99 46) rotate(10)" />
       </g>
 
       <!-- FOTO 2: dinding pink berbunga, kacamata hitam -->
       <g id="foto-pink">
-        <rect width="120" height="90" fill="url(#pola-bunga)"/>
-        <g transform="translate(42 44)" color="#2b2b33"><use href="#orang-panjang"/><use href="#kacamata"/><path d="M-3 9 q3 2 6 0" stroke="#b23a3a" stroke-width="1.3" fill="none"/></g>
-        <g transform="translate(79 45)" color="#f5f0e6"><use href="#orang-pendek"/><use href="#kacamata"/><path d="M-3 9 q3 2 6 0" stroke="#b23a3a" stroke-width="1.3" fill="none"/></g>
-        <use href="#tangan-peace" transform="translate(61 62)"/>
+        <rect width="120" height="90" fill="url(#pola-bunga)" />
+        <g transform="translate(42 44)" color="#2b2b33">
+          <use href="#orang-panjang" />
+          <use href="#kacamata" />
+          <path d="M-3 9 q3 2 6 0" stroke="#b23a3a" stroke-width="1.3" fill="none" />
+        </g>
+        <g transform="translate(79 45)" color="#f5f0e6">
+          <use href="#orang-pendek" />
+          <use href="#kacamata" />
+          <path d="M-3 9 q3 2 6 0" stroke="#b23a3a" stroke-width="1.3" fill="none" />
+        </g>
+        <use href="#tangan-peace" transform="translate(61 62)" />
       </g>
 
       <!-- FOTO 3: dinding krem terang, tertawa sambil menunduk -->
       <g id="foto-krem">
-        <rect width="120" height="90" fill="#efe1c3"/>
-        <rect x="74" y="8" width="34" height="44" fill="#f8efdc" stroke="#d9c39c" stroke-width="2"/>
-        <g transform="translate(44 46) rotate(-10)" color="#d9b35a"><use href="#orang-panjang"/><use href="#wajah-tawa"/></g>
-        <g transform="translate(80 46) rotate(9)" color="#7d5b4d"><use href="#orang-pendek"/><use href="#wajah-senyum"/></g>
+        <rect width="120" height="90" fill="#efe1c3" />
+        <rect x="74" y="8" width="34" height="44" fill="#f8efdc" stroke="#d9c39c" stroke-width="2" />
+        <g transform="translate(44 46) rotate(-10)" color="#d9b35a">
+          <use href="#orang-panjang" />
+          <use href="#wajah-tawa" />
+        </g>
+        <g transform="translate(80 46) rotate(9)" color="#7d5b4d">
+          <use href="#orang-pendek" />
+          <use href="#wajah-senyum" />
+        </g>
       </g>
     </defs>
   </svg>
@@ -116,7 +142,11 @@
       <header class="kepala">
         <a href="#beranda" class="logo" aria-label="PICTORA, ke Beranda">
           <span class="logo-ikon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="1.5"/><circle cx="12" cy="13" r="3.2"/><path d="M9 7l1.2-2h3.6L15 7"/></svg>
+            <svg viewBox="0 0 24 24">
+              <rect x="4" y="7" width="16" height="12" rx="1.5" />
+              <circle cx="12" cy="13" r="3.2" />
+              <path d="M9 7l1.2-2h3.6L15 7" />
+            </svg>
           </span>
           <span class="logo-teks">PICTORA</span>
         </a>
@@ -133,7 +163,9 @@
         <div class="hero">
           <div class="meta">
             <span class="lencana lencana-butter">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.8H21l-5.5 4 2.1 6.7L12 15.4l-5.6 4.1 2.1-6.7L3 8.8h6.8z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2l2.2 6.8H21l-5.5 4 2.1 6.7L12 15.4l-5.6 4.1 2.1-6.7L3 8.8h6.8z" />
+              </svg>
               4-Cut Korea · Edisi Y2K
             </span>
             <span class="meta-nomor">No. 024 / 35mm</span>
@@ -150,7 +182,10 @@
           </p>
 
           <a href="#studio" class="tombol tombol-utama tombol-lebar">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="3.5" />
+            </svg>
             Mulai Photobooth
           </a>
         </div>
@@ -168,36 +203,67 @@
 
             <div class="strip-isi">
               <div class="strip-slot">
-                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-tirai"/></svg>
+                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                  <use href="#foto-tirai" />
+                </svg>
               </div>
               <div class="strip-slot grid-mini">
-                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-pink"/></svg>
-                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-pink"/></svg>
-                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-pink"/></svg>
-                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-pink"/></svg>
+                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                  <use href="#foto-pink" />
+                </svg>
+                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                  <use href="#foto-pink" />
+                </svg>
+                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                  <use href="#foto-pink" />
+                </svg>
+                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                  <use href="#foto-pink" />
+                </svg>
               </div>
               <div class="strip-slot grid-mini">
-                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-krem"/></svg>
-                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-krem"/></svg>
-                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-krem"/></svg>
-                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-krem"/></svg>
+                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                  <use href="#foto-krem" />
+                </svg>
+                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                  <use href="#foto-krem" />
+                </svg>
+                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                  <use href="#foto-krem" />
+                </svg>
+                <svg class="foto" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                  <use href="#foto-krem" />
+                </svg>
               </div>
               <div class="strip-slot grid-mini">
-                <svg class="foto filter-cherry" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-tirai"/></svg>
-                <svg class="foto filter-cherry" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-tirai"/></svg>
-                <svg class="foto filter-cherry" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-tirai"/></svg>
-                <svg class="foto filter-cherry" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-tirai"/></svg>
+                <svg class="foto filter-cherry" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                  <use href="#foto-tirai" />
+                </svg>
+                <svg class="foto filter-cherry" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                  <use href="#foto-tirai" />
+                </svg>
+                <svg class="foto filter-cherry" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                  <use href="#foto-tirai" />
+                </svg>
+                <svg class="foto filter-cherry" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                  <use href="#foto-tirai" />
+                </svg>
               </div>
             </div>
 
             <div class="strip-kaki">
               <span>Film 4-Cut</span>
-              <svg class="ikon-hati" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>
+              <svg class="ikon-hati" viewBox="0 0 24 24">
+                <path
+                  d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z" />
+              </svg>
             </div>
           </div>
 
           <span class="stiker-gratis">
-            <svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.8H21l-5.5 4 2.1 6.7L12 15.4l-5.6 4.1 2.1-6.7L3 8.8h6.8z"/></svg>
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2l2.2 6.8H21l-5.5 4 2.1 6.7L12 15.4l-5.6 4.1 2.1-6.7L3 8.8h6.8z" />
+            </svg>
             Gratis!
           </span>
         </div>
@@ -250,10 +316,18 @@
               </div>
               <div class="galeri-foto latar-tirai">
                 <div class="mini-strip mini-pink">
-                  <svg class="foto filter-dusty" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-pink"/></svg>
-                  <svg class="foto filter-dusty" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-pink"/></svg>
-                  <svg class="foto filter-dusty" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-pink"/></svg>
-                  <svg class="foto filter-dusty" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-pink"/></svg>
+                  <svg class="foto filter-dusty" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                    <use href="#foto-pink" />
+                  </svg>
+                  <svg class="foto filter-dusty" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                    <use href="#foto-pink" />
+                  </svg>
+                  <svg class="foto filter-dusty" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                    <use href="#foto-pink" />
+                  </svg>
+                  <svg class="foto filter-dusty" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                    <use href="#foto-pink" />
+                  </svg>
                 </div>
               </div>
               <p>Bingkai dusty pink + stiker bintang.</p>
@@ -267,10 +341,18 @@
               </div>
               <div class="galeri-foto latar-putih">
                 <div class="mini-strip mini-putih">
-                  <svg class="foto filter-mono" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-tirai"/></svg>
-                  <svg class="foto filter-mono" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-tirai"/></svg>
-                  <svg class="foto filter-mono" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-tirai"/></svg>
-                  <svg class="foto filter-mono" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-tirai"/></svg>
+                  <svg class="foto filter-mono" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                    <use href="#foto-tirai" />
+                  </svg>
+                  <svg class="foto filter-mono" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                    <use href="#foto-tirai" />
+                  </svg>
+                  <svg class="foto filter-mono" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                    <use href="#foto-tirai" />
+                  </svg>
+                  <svg class="foto filter-mono" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                    <use href="#foto-tirai" />
+                  </svg>
                 </div>
               </div>
               <p>Filter monokrom klasik.</p>
@@ -283,7 +365,9 @@
                 <span class="label-kecil">4-Cut</span>
               </div>
               <div class="galeri-foto">
-                <svg class="foto filter-butter" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-krem"/></svg>
+                <svg class="foto filter-butter" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                  <use href="#foto-krem" />
+                </svg>
               </div>
               <p>Nuansa hangat kuning pastel.</p>
             </article>
@@ -296,10 +380,18 @@
               </div>
               <div class="galeri-foto latar-gelap">
                 <div class="mini-strip mini-merah">
-                  <svg class="foto filter-cherry" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-krem"/></svg>
-                  <svg class="foto filter-cherry" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-krem"/></svg>
-                  <svg class="foto filter-cherry" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-krem"/></svg>
-                  <svg class="foto filter-cherry" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><use href="#foto-krem"/></svg>
+                  <svg class="foto filter-cherry" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                    <use href="#foto-krem" />
+                  </svg>
+                  <svg class="foto filter-cherry" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                    <use href="#foto-krem" />
+                  </svg>
+                  <svg class="foto filter-cherry" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                    <use href="#foto-krem" />
+                  </svg>
+                  <svg class="foto filter-cherry" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+                    <use href="#foto-krem" />
+                  </svg>
                 </div>
                 <span class="stempel-tanggal">'26 11 28</span>
               </div>
@@ -318,37 +410,401 @@
       </footer>
     </section>
 
-    <!-- =====================================================
-         HALAMAN 2: STUDIO KAMERA (dikerjakan di Tahap 2)
-         ===================================================== -->
     <section id="studio" class="halaman" aria-label="Studio Kamera">
+
       <header class="kepala kepala-tengah">
         <a href="#beranda" class="tautan-kembali">← Beranda</a>
         <h1 class="judul-halaman">Studio Kamera</h1>
-        <a href="#editor" class="nav-pil nav-pil-merah">Editor</a>
+        <a href="#editor" class="nav-pil nav-pil-merah">Editor →</a>
       </header>
-      <main class="isi">
-        <p class="teks-sementara">Halaman Studio Kamera sedang disiapkan (Tahap 2).</p>
+
+      <main class="isi studio-isi">
+
+        <div class="studio-intro">
+          <span class="lencana lencana-butter">PICTORA CAMERA</span>
+          <h2>Ready, Set, <em>Pose!</em></h2>
+          <p>
+            Rapikan rambutmu, siapkan pose terbaik, dan biarkan kamera
+            menangkap momen kecil yang menyenangkan.
+          </p>
+        </div>
+
+        <div class="studio-layout">
+
+          <!-- PANEL KAMERA -->
+          <div class="kamera-kartu">
+
+            <div class="kamera-header">
+              <span class="kamera-status">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusKamera">KAMERA BELUM AKTIF</span>
+              </span>
+              <span class="kamera-counter" id="counterFoto">0 / 4 FOTO</span>
+            </div>
+
+            <div class="kamera-preview" id="kameraPreview">
+              <div class="camera-flash" id="cameraFlash"></div>
+
+              <video id="videoKamera" autoplay muted playsinline></video>
+
+              <div class="kamera-placeholder" id="kameraPlaceholder">
+                <div class="placeholder-ikon">📸</div>
+                <h3>Kamera siap?</h3>
+                <p>Aktifkan kamera untuk memulai sesi photobooth.</p>
+              </div>
+
+              <div class="kamera-overlay">
+                <span class="kamera-corner corner-tl"></span>
+                <span class="kamera-corner corner-tr"></span>
+                <span class="kamera-corner corner-bl"></span>
+                <span class="kamera-corner corner-br"></span>
+              </div>
+
+              <div class="countdown" id="countdown"></div>
+
+              <canvas id="canvasFoto" hidden></canvas>
+            </div>
+
+            <div class="kamera-footer">
+              <p id="pesanStudio">Pilih jumlah foto sebelum memulai.</p>
+            </div>
+
+          </div>
+
+          <!-- PANEL PENGATURAN -->
+          <aside class="studio-control">
+
+            <div class="control-kartu">
+              <div class="control-label">
+                <span>01 / PHOTO COUNT</span>
+                <span>Jumlah Foto</span>
+              </div>
+
+              <div class="pilihan-foto">
+                <button class="pilihan-jumlah aktif" data-jumlah="4">
+                  <strong>4</strong>
+                  <span>Foto</span>
+                </button>
+
+                <button class="pilihan-jumlah" data-jumlah="6">
+                  <strong>6</strong>
+                  <span>Foto</span>
+                </button>
+
+                <button class="pilihan-jumlah" data-jumlah="8">
+                  <strong>8</strong>
+                  <span>Foto</span>
+                </button>
+              </div>
+
+              <p class="control-deskripsi">
+                Semakin banyak foto, semakin seru pose yang bisa kamu buat.
+              </p>
+            </div>
+
+            <div class="control-kartu control-butter">
+              <div class="control-label">
+                <span>02 / COUNTDOWN</span>
+                <span>Waktu Persiapan</span>
+              </div>
+
+              <div class="countdown-info">
+                <span class="countdown-angka">3</span>
+                <div>
+                  <strong>Detik</strong>
+                  <p>Setiap foto memiliki countdown.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="studio-actions">
+              <button id="tombolMulai" class="tombol tombol-utama tombol-lebar">
+                <span>◉</span> MULAI SESI
+              </button>
+
+              <button id="tombolUlang" class="tombol tombol-kedua tombol-lebar" hidden>
+                ↻ ULANGI SESI
+              </button>
+            </div>
+
+            <p class="catatan-kamera">
+              Pastikan browser memiliki izin kamera dan pencahayaan yang cukup.
+            </p>
+
+          </aside>
+        </div>
+
+        <!-- HASIL FOTO -->
+        <section class="hasil-sesi" id="hasilSesi">
+
+          <div class="bagian-kepala">
+            <h2 class="judul-bagian">Your Photo Moments</h2>
+            <span class="label-kecil" id="labelHasil">0 FOTO</span>
+          </div>
+
+          <div class="hasil-grid" id="hasilGrid">
+            <div class="hasil-kosong">
+              <span>♡</span>
+              <p>Hasil foto akan muncul di sini.</p>
+            </div>
+          </div>
+
+        </section>
+
       </main>
     </section>
 
-    <!-- =====================================================
-         HALAMAN 3: EDITOR FOTO (dikerjakan di Tahap 3)
-         ===================================================== -->
+
+
     <section id="editor" class="halaman" aria-label="Editor Foto">
+
       <header class="kepala kepala-tengah">
         <a href="#studio" class="tautan-kembali">← Studio</a>
         <h1 class="judul-halaman">Editor Foto</h1>
         <a href="#beranda" class="nav-pil nav-pil-merah">Beranda</a>
       </header>
-      <main class="isi">
-        <p class="teks-sementara">Halaman Editor Foto sedang disiapkan (Tahap 3).</p>
+
+      <main class="isi editor-isi">
+
+        <div class="editor-intro">
+          <span class="lencana lencana-butter">PICTORA CREATIVE LAB</span>
+          <h2>Make it <em>memorable.</em></h2>
+          <p>Susun foto favoritmu, pilih warna frame, dan buat photostrip versimu.</p>
+        </div>
+
+        <div class="editor-layout">
+
+          <!-- PREVIEW PHOTO STRIP -->
+          <div class="editor-preview-card">
+
+            <div class="editor-preview-header">
+              <span>PHOTO STRIP PREVIEW</span>
+              <span id="editorPhotoCount">0 FOTO</span>
+            </div>
+
+            <div class="strip-area">
+              <div class="photo-strip" id="photoStrip">
+
+                <div class="strip-title">PICTORA ♡</div>
+
+                <div class="strip-photos" id="stripPhotos">
+                  <div class="strip-empty">
+                    <span>♡</span>
+                    <p>Foto kamu akan muncul di sini</p>
+                  </div>
+                </div>
+
+                <div class="strip-footer">
+                  <span>MADE WITH LOVE</span>
+                  <span>PICTORA © 2026</span>
+                </div>
+
+              </div>
+            </div>
+
+            <button class="tombol tombol-utama tombol-lebar" id="downloadStrip">
+              ↓ DOWNLOAD PHOTO STRIP
+            </button>
+
+          </div>
+
+          <!-- EDITOR CONTROL -->
+          <aside class="editor-controls">
+
+            <div class="editor-control-card layout-card">
+              <div class="editor-control-heading">
+                <span>01 / PHOTO LAYOUT</span>
+                <h3>Susunan Foto</h3>
+              </div>
+
+              <div class="layout-options">
+
+                <button class="layout-option aktif" data-layout="classic3">
+                  <span class="layout-preview layout-classic3">
+                    <i></i><i></i><i></i>
+                  </span>
+                  <span>Classic 3</span>
+                </button>
+
+                <button class="layout-option" data-layout="classic4">
+                  <span class="layout-preview layout-classic4">
+                    <i></i><i></i><i></i><i></i>
+                  </span>
+                  <span>Classic 4</span>
+                </button>
+
+                <button class="layout-option" data-layout="grid2">
+                  <span class="layout-preview layout-grid2">
+                    <i></i><i></i><i></i><i></i>
+                  </span>
+                  <span>Grid 2×2</span>
+                </button>
+
+                <button class="layout-option" data-layout="grid6">
+                  <span class="layout-preview layout-grid6">
+                    <i></i><i></i><i></i>
+                    <i></i><i></i><i></i>
+                  </span>
+                  <span>Grid 2×3</span>
+                </button>
+
+              </div>
+            </div>
+
+            <!-- 01 FRAME COLOR -->
+            <div class="editor-control-card">
+
+              <div class="editor-control-heading">
+                <span>01 / FRAME COLOR</span>
+                <h3>Warna Frame</h3>
+              </div>
+
+              <div class="frame-colors">
+
+                <button class="frame-color aktif" data-color="#FFFBED" data-text="#3E231A" style="--warna-frame:#FFFBED"
+                  aria-label="Cream"></button>
+
+                <button class="frame-color" data-color="#F3C7CC" data-text="#632D35" style="--warna-frame:#F3C7CC"
+                  aria-label="Pink"></button>
+
+                <button class="frame-color" data-color="#A6000F" data-text="#FFFBED" style="--warna-frame:#A6000F"
+                  aria-label="Maroon"></button>
+
+                <button class="frame-color" data-color="#D9E6C5" data-text="#34432B" style="--warna-frame:#D9E6C5"
+                  aria-label="Sage"></button>
+
+                <button class="frame-color" data-color="#F4D477" data-text="#49351A" style="--warna-frame:#F4D477"
+                  aria-label="Butter"></button>
+
+              </div>
+            </div>
+
+            <!-- 02 PHOTO FRAME -->
+            <div class="editor-control-card">
+
+              <div class="editor-control-heading">
+                <span>02 / PHOTO FRAME</span>
+                <h3>Pilih Frame</h3>
+              </div>
+
+              <div class="frame-options">
+
+                <button class="frame-option aktif" data-frame="classic">
+                  <span class="frame-demo frame-classic">♡</span>
+                  <span>Classic</span>
+                </button>
+
+                <button class="frame-option" data-frame="rounded">
+                  <span class="frame-demo frame-rounded">♡</span>
+                  <span>Rounded</span>
+                </button>
+
+                <button class="frame-option" data-frame="film">
+                  <span class="frame-demo frame-film">▤</span>
+                  <span>Film</span>
+                </button>
+
+                <button class="frame-option" data-frame="love">
+                  <span class="frame-demo frame-love">♥</span>
+                  <span>Love</span>
+                </button>
+
+                <button class="frame-option" data-frame="minimal">
+                  <span class="frame-demo frame-minimal">✳</span>
+                  <span>Minimal</span>
+                </button>
+
+                <button class="frame-option" data-frame="polaroid">
+                  <span class="frame-demo frame-polaroid">P</span>
+                  <span>Polaroid</span>
+                </button>
+
+                <button class="frame-option" data-frame="y2k">
+                  <span class="frame-demo frame-y2k">✦</span>
+                  <span>Y2K</span>
+                </button>
+
+                <button class="frame-option" data-frame="newspaper">
+                  <span class="frame-demo frame-newspaper">NEWS</span>
+                  <span>Newspaper</span>
+                </button>
+
+                <button class="frame-option" data-frame="sakura">
+                  <span class="frame-demo frame-sakura">✿</span>
+                  <span>Sakura</span>
+                </button>
+
+                <button class="frame-option" data-frame="cloud">
+                  <span class="frame-demo frame-cloud">☁</span>
+                  <span>Cloud</span>
+                </button>
+
+                <button class="frame-option" data-frame="neon">
+                  <span class="frame-demo frame-neon">★</span>
+                  <span>Neon</span>
+                </button>
+
+              </div>
+            </div>
+
+            <!-- 03 FILTER -->
+            <div class="editor-control-card">
+
+              <div class="editor-control-heading">
+                <span>03 / FILTER</span>
+                <h3>Photo Mood</h3>
+              </div>
+
+              <div class="filter-options">
+
+                <button class="filter-option aktif" data-filter="normal">
+                  Original
+                </button>
+
+                <button class="filter-option" data-filter="warm">
+                  Warm
+                </button>
+
+                <button class="filter-option" data-filter="bw">
+                  B&amp;W
+                </button>
+
+                <button class="filter-option" data-filter="soft">
+                  Soft
+                </button>
+
+              </div>
+            </div>
+
+            <!-- 04 MESSAGE -->
+            <div class="editor-control-card">
+
+              <div class="editor-control-heading">
+                <span>04 / YOUR NOTE</span>
+                <h3>Tambahkan Pesan</h3>
+              </div>
+
+              <input type="text" id="stripMessage" class="editor-input" maxlength="30"
+                placeholder="Contoh: little moments ♡">
+
+            </div>
+
+            <button class="tombol tombol-kedua tombol-lebar" id="resetEditor">
+              ↻ RESET EDITOR
+            </button>
+
+          </aside>
+
+        </div>
+
       </main>
+
     </section>
+
 
   </div>
 
   <script src="script/script.js"></script>
 </body>
+
 </html>
-  
