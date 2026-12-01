@@ -2391,7 +2391,7 @@ a {
   box-shadow: 3px 3px 0 #332d2a;
 }
 
-.layout-option > span:last-child {
+.layout-option>span:last-child {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.5px;
@@ -2527,4 +2527,168 @@ a {
 .layout-classic4 img,
 .layout-classic4 .strip-placeholder {
   aspect-ratio: 4 / 3;
+}
+
+/* ===== PICTORA STICKER PANEL ===== */
+
+.sticker-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.sticker-btn {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid #e7dfd7;
+  border-radius: 12px;
+  background: #fffaf0;
+  font-size: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.sticker-btn:hover {
+  background: #f3c7cc;
+  border-color: #a6000f;
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.sticker-btn:active {
+  transform: scale(0.92);
+}
+
+.clear-stickers {
+  width: 100%;
+  margin-top: 15px;
+  padding: 11px;
+  background: transparent;
+  border: 1px solid #332d2a;
+  color: #332d2a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.clear-stickers:hover {
+  background: #332d2a;
+  color: #fffaf0;
+}
+
+@media (max-width: 600px) {
+  .sticker-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .sticker-btn {
+    font-size: 24px;
+  }
+}
+
+/* ===== STICKER LAYER ===== */
+
+#photoStrip {
+  position: relative;
+}
+
+.sticker-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sticker-item {
+  position: absolute;
+  font-size: 35px;
+  cursor: grab;
+  user-select: none;
+  pointer-events: auto;
+  touch-action: none;
+  transform: translate(-50%, -50%);
+}
+
+.sticker-item:active {
+  cursor: grabbing;
+}
+
+/* ===== HAPUS STIKER INDIVIDUAL ===== */
+
+.sticker-item {
+  position: absolute;
+  font-size: 35px;
+  cursor: grab;
+  user-select: none;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.sticker-delete {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #332d2a;
+  border-radius: 50%;
+  background: #fffaf0;
+  color: #a6000f;
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  z-index: 30;
+}
+
+.sticker-delete:hover {
+  background: #a6000f;
+  color: white;
+}
+
+/* ===== CLASSIC 8 PHOTO LAYOUT ===== */
+
+.layout-classic8 {
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(8, 1fr);
+}
+
+/* Preview 8 foto */
+.strip-photos.layout-classic8 {
+  grid-template-columns: 1fr;
+}
+
+.strip-photos.layout-classic8 img,
+.strip-photos.layout-classic8 .strip-placeholder {
+  aspect-ratio: 4 / 3;
+}
+
+/* ===== FIX CLASSIC 8 PREVIEW ===== */
+
+#photoStrip {
+  height: auto;
+  min-height: 0;
+}
+
+.strip-photos.layout-classic8 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  height: auto;
+}
+
+.strip-photos.layout-classic8 img,
+.strip-photos.layout-classic8 .strip-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
 }

@@ -147,7 +147,7 @@ function tunggu(ms) {
 /* ---------- COUNTDOWN ---------- */
 
 async function hitungMundur() {
-  for (let angka = 3; angka >= 1; angka--) {
+  for (let angka = 5; angka >= 1; angka--) {
     countdown.textContent = angka;
     await tunggu(1000);
   }
@@ -167,7 +167,7 @@ async function efekFlash() {
   cameraFlash.classList.add('flash-active');
 
   // Sedikit jeda sebelum foto diambil
-  await tunggu(120);
+  await tunggu(2000);
 }
 
 
@@ -369,6 +369,116 @@ layoutButtons.forEach(function (button) {
 });
 
 const photoStrip = document.getElementById('photoStrip');
+// ===== PICTORA STICKER SYSTEM =====
+
+let stickerAktif = [];
+
+const stickerLayer = document.createElement('div');
+stickerLayer.className = 'sticker-layer';
+
+photoStrip.appendChild(stickerLayer);
+
+// Tambahkan stiker ke preview
+
+function tambahStiker(emoji) {
+  const sticker = document.createElement('div');
+  sticker.className = 'sticker-item';
+  sticker.textContent = emoji;
+
+  const offset = (stickerAktif.length % 5) * 6;
+  sticker.style.left = (50 + offset) + '%';
+  sticker.style.top = (45 + offset) + '%';
+
+  // Tombol hapus stiker individual
+  const hapus = document.createElement('button');
+  hapus.className = 'sticker-delete';
+  hapus.textContent = '×';
+  hapus.title = 'Hapus stiker';
+
+  sticker.appendChild(hapus);
+  stickerLayer.appendChild(sticker);
+
+  const dataStiker = {
+    emoji: emoji,
+    element: sticker
+  };
+
+  stickerAktif.push(dataStiker);
+
+  // Klik tombol × untuk menghapus stiker ini saja
+  hapus.addEventListener('pointerdown', function (e) {
+    e.stopPropagation();
+  });
+
+  hapus.addEventListener('click', function (e) {
+    e.stopPropagation();
+
+    sticker.remove();
+
+    stickerAktif = stickerAktif.filter(function (item) {
+      return item !== dataStiker;
+    });
+  });
+
+  // Drag stiker
+  geserStiker(sticker);
+}
+
+
+// Klik tombol stiker
+document.querySelectorAll('.sticker-btn').forEach(function (button) {
+  button.addEventListener('click', function () {
+    const emoji = button.dataset.sticker;
+    tambahStiker(emoji);
+  });
+});
+
+// Hapus semua stiker
+const clearStickers = document.getElementById('clearStickers');
+
+if (clearStickers) {
+  clearStickers.addEventListener('click', function () {
+    stickerLayer.innerHTML = '';
+    stickerAktif = [];
+  });
+}
+
+// Fungsi drag stiker
+function geserStiker(sticker) {
+  let sedangGeser = false;
+
+  sticker.addEventListener('pointerdown', function (e) {
+    sedangGeser = true;
+    sticker.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+
+  sticker.addEventListener('pointermove', function (e) {
+    if (!sedangGeser) return;
+
+    const rect = stickerLayer.getBoundingClientRect();
+
+    let x = ((e.clientX - rect.left) / rect.width) * 100;
+    let y = ((e.clientY - rect.top) / rect.height) * 100;
+
+    // Batasi stiker agar tetap di dalam preview
+    x = Math.max(0, Math.min(100, x));
+    y = Math.max(0, Math.min(100, y));
+
+    sticker.style.left = x + '%';
+    sticker.style.top = y + '%';
+  });
+
+  sticker.addEventListener('pointerup', function () {
+    sedangGeser = false;
+  });
+
+  sticker.addEventListener('pointercancel', function () {
+    sedangGeser = false;
+  });
+}
+
+photoStrip.appendChild(stickerLayer);
 const stripPhotos = document.getElementById('stripPhotos');
 const editorPhotoCount = document.getElementById('editorPhotoCount');
 
@@ -652,7 +762,9 @@ downloadStrip.addEventListener('click', async function () {
 
     ctx.save();
 
-    ctx.filter = filterCSS(filterFoto);
+    ctx.filter = jenisFrame === 'newspaper'
+  ? 'grayscale(100%)'
+  : filterCSS(filterFoto);
 
     ctx.drawImage(
       img,
